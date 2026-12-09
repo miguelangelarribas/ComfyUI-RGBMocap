@@ -35,7 +35,7 @@ RGB MoCap runtimes + models (ExMR/FlowHMR/GVHMR), +9 GB for GEM-X.
 1. **Install this pack** – clone into `ComfyUI/custom_nodes`:
    ```
    cd ComfyUI/custom_nodes
-   git clone https://github.com/YOUR_GITHUB_USER/ComfyUI-RGBMocap
+   git clone https://github.com/miguelangelarribas/ComfyUI-RGBMocap
    ```
 2. **Install RGB MoCap** anywhere (no admin folder), e.g. next to ComfyUI:
    ```
@@ -105,6 +105,9 @@ those terms apply to how you use the generated animation. GEM-X uses the NVIDIA
 Open Model License. Details in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Credits
+
+ComfyUI-RGBMocap by [Miguel Angel Arribas](https://github.com/miguelangelarribas),
+developed with Claude (Anthropic) as AI contributor.
 
 RGB MoCap by [toyxyz](https://github.com/toyxyz) and contributors, and the
 authors of ExMR, FootMR, GVHMR, FlowHMR, GEM-X/SOMA-X, SAM 3D Body, Sapiens2,

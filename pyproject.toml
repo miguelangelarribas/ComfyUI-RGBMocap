@@ -2,11 +2,12 @@
 name = "comfyui-rgbmocap"
 description = "Video to 3D motion capture in ComfyUI using a local RGB MoCap install (ExMR, GVHMR, FlowHMR, GEM-X). Exports FBX/BVH, Houdini KineFX and Mixamo-retargeted characters."
 version = "0.1.0"
+authors = [{ name = "Miguel Angel Arribas" }]
 license = { file = "LICENSE" }
 dependencies = ["numpy"]
 
 [project.urls]
-Repository = "https://github.com/YOUR_GITHUB_USER/ComfyUI-RGBMocap"
+Repository = "https://github.com/miguelangelarribas/ComfyUI-RGBMocap"
 
 [tool.comfy]
 PublisherId = ""
