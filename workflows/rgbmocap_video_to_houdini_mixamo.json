@@ -1,0 +1,1241 @@
+{
+ "id": "fdba2152-20fa-469e-9dc0-3b759b8b4ded",
+ "revision": 0,
+ "last_node_id": 12,
+ "last_link_id": 11,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    20,
+    20
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Read me",
+   "properties": {},
+   "widgets_values": [
+    "# RGB MoCap → Houdini / Mixamo\n1. **RGB MoCap Backend**: path of your RGB MoCap install (empty = auto/last used).\n2. **Model Manager**: action *download_auto* once; import registered files (SMPL-X, MANO, SAM 3D Body) with *import_file*.\n3. Pick a video, choose **motion_model** (exmr = best default, needs SMPL-X; gemx = public weights, max 60 s) and run.\n4. Outputs go to `ComfyUI/output/rgbmocap`.\n5. **Retarget to Character** is bypassed: paste a Mixamo character FBX path and un-bypass (Ctrl+B).\n\nLicenses: most models are non-commercial (see README)."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 2,
+   "type": "RGBMocapBackend",
+   "pos": [
+    20,
+    380
+   ],
+   "size": [
+    270,
+    150
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "rgbmocap_root",
+     "name": "rgbmocap_root",
+     "type": "STRING",
+     "widget": {
+      "name": "rgbmocap_root"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "compute_mode",
+     "name": "compute_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "compute_mode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resource_safety",
+     "name": "resource_safety",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "resource_safety"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "free_comfy_vram",
+     "name": "free_comfy_vram",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "free_comfy_vram"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "backend",
+     "name": "backend",
+     "type": "RGBMOCAP_BACKEND",
+     "links": [
+      1,
+      2
+     ]
+    },
+    {
+     "localized_name": "status",
+     "name": "status",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RGBMocapBackend"
+   },
+   "widgets_values": [
+    "",
+    "auto",
+    true,
+    true
+   ]
+  },
+  {
+   "id": 3,
+   "type": "RGBMocapModelManager",
+   "pos": [
+    20,
+    560
+   ],
+   "size": [
+    287.8541015625,
+    130
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "backend",
+     "name": "backend",
+     "type": "RGBMOCAP_BACKEND",
+     "link": 1
+    },
+    {
+     "localized_name": "motion_model",
+     "name": "motion_model",
+     "type": "COMBO",
+     "widget": {
+      "name": "motion_model"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "action",
+     "name": "action",
+     "type": "COMBO",
+     "widget": {
+      "name": "action"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "import_key",
+     "name": "import_key",
+     "type": "COMBO",
+     "widget": {
+      "name": "import_key"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "import_path",
+     "name": "import_path",
+     "type": "STRING",
+     "widget": {
+      "name": "import_path"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "report",
+     "name": "report",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RGBMocapModelManager"
+   },
+   "widgets_values": [
+    "exmr",
+    "check",
+    "none",
+    ""
+   ]
+  },
+  {
+   "id": 4,
+   "type": "RGBMocapLoadVideo",
+   "pos": [
+    470,
+    20
+   ],
+   "size": [
+    270,
+    554
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "COMBO",
+     "widget": {
+      "name": "video"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "upload",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "video_path",
+     "name": "video_path",
+     "type": "STRING",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RGBMocapLoadVideo"
+   },
+   "widgets_values": [
+    "DancerInRed.mp4",
+    "image"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "RGBMocapVideoToMotion",
+   "pos": [
+    470,
+    380
+   ],
+   "size": [
+    289.8228515625,
+    410
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "backend",
+     "name": "backend",
+     "type": "RGBMOCAP_BACKEND",
+     "link": 2
+    },
+    {
+     "localized_name": "video",
+     "name": "video",
+     "shape": 7,
+     "type": "VIDEO",
+     "link": null
+    },
+    {
+     "localized_name": "motion_model",
+     "name": "motion_model",
+     "type": "COMBO",
+     "widget": {
+      "name": "motion_model"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "start_seconds",
+     "name": "start_seconds",
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_seconds"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "end_seconds",
+     "name": "end_seconds",
+     "type": "FLOAT",
+     "widget": {
+      "name": "end_seconds"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "motion_correction",
+     "name": "motion_correction",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "motion_correction"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "correction_preset",
+     "name": "correction_preset",
+     "type": "COMBO",
+     "widget": {
+      "name": "correction_preset"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "correction_mode",
+     "name": "correction_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "correction_mode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "foot_lock",
+     "name": "foot_lock",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "foot_lock"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "hand_lock",
+     "name": "hand_lock",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "hand_lock"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "static_camera",
+     "name": "static_camera",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "static_camera"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "exmr_smoothing",
+     "name": "exmr_smoothing",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "exmr_smoothing"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "gvhmr_htd_refine",
+     "name": "gvhmr_htd_refine",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "gvhmr_htd_refine"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "gvhmr_footmr",
+     "name": "gvhmr_footmr",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "gvhmr_footmr"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "gvhmr_handflow",
+     "name": "gvhmr_handflow",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "gvhmr_handflow"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "video_path",
+     "name": "video_path",
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "video_path"
+     },
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "motion",
+     "name": "motion",
+     "type": "RGBMOCAP_MOTION",
+     "links": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "localized_name": "source_bvh",
+     "name": "source_bvh",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "localized_name": "project_folder",
+     "name": "project_folder",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RGBMocapVideoToMotion"
+   },
+   "widgets_values": [
+    "exmr",
+    0,
+    0,
+    true,
+    "normal",
+    "flat",
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    ""
+   ]
+  },
+  {
+   "id": 6,
+   "type": "RGBMocapExport",
+   "pos": [
+    900,
+    20
+   ],
+   "size": [
+    292.3658203125,
+    250
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "motion",
+     "name": "motion",
+     "type": "RGBMOCAP_MOTION",
+     "link": 4
+    },
+    {
+     "localized_name": "format",
+     "name": "format",
+     "type": "COMBO",
+     "widget": {
+      "name": "format"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "prepend_tpose",
+     "name": "prepend_tpose",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "prepend_tpose"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "place_at_origin",
+     "name": "place_at_origin",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "place_at_origin"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "symmetric_rest",
+     "name": "symmetric_rest",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "symmetric_rest"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "bvh_profile",
+     "name": "bvh_profile",
+     "type": "COMBO",
+     "widget": {
+      "name": "bvh_profile"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "mixamo_bone_prefix",
+     "name": "mixamo_bone_prefix",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "mixamo_bone_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "bvh_centimeters",
+     "name": "bvh_centimeters",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "bvh_centimeters"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "fbx_compatibility",
+     "name": "fbx_compatibility",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "fbx_compatibility"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "file_path",
+     "name": "file_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RGBMocapExport"
+   },
+   "widgets_values": [
+    "fbx",
+    "rgbmocap/DancerInRed",
+    true,
+    true,
+    false,
+    "generic",
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "id": 7,
+   "type": "RGBMocapExport",
+   "pos": [
+    900,
+    330
+   ],
+   "size": [
+    342.8140625,
+    250
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "motion",
+     "name": "motion",
+     "type": "RGBMOCAP_MOTION",
+     "link": 5
+    },
+    {
+     "localized_name": "format",
+     "name": "format",
+     "type": "COMBO",
+     "widget": {
+      "name": "format"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "prepend_tpose",
+     "name": "prepend_tpose",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "prepend_tpose"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "place_at_origin",
+     "name": "place_at_origin",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "place_at_origin"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "symmetric_rest",
+     "name": "symmetric_rest",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "symmetric_rest"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "bvh_profile",
+     "name": "bvh_profile",
+     "type": "COMBO",
+     "widget": {
+      "name": "bvh_profile"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "mixamo_bone_prefix",
+     "name": "mixamo_bone_prefix",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "mixamo_bone_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "bvh_centimeters",
+     "name": "bvh_centimeters",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "bvh_centimeters"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "fbx_compatibility",
+     "name": "fbx_compatibility",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "fbx_compatibility"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "file_path",
+     "name": "file_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "title": "RGB MoCap Export BVH (Mixamo names, cm)",
+   "properties": {
+    "Node name for S&R": "RGBMocapExport"
+   },
+   "widgets_values": [
+    "bvh",
+    "rgbmocap/DancerInRed_mixamo",
+    true,
+    true,
+    false,
+    "generic",
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": 8,
+   "type": "RGBMocapHoudiniExport",
+   "pos": [
+    900,
+    650
+   ],
+   "size": [
+    304.198828125,
+    222
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "motion",
+     "name": "motion",
+     "type": "RGBMOCAP_MOTION",
+     "link": 6
+    },
+    {
+     "localized_name": "folder_prefix",
+     "name": "folder_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "folder_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "write_fbx",
+     "name": "write_fbx",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "write_fbx"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "write_kinefx_geo",
+     "name": "write_kinefx_geo",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "write_kinefx_geo"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "write_bvh",
+     "name": "write_bvh",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "write_bvh"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "prepend_tpose",
+     "name": "prepend_tpose",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "prepend_tpose"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "place_at_origin",
+     "name": "place_at_origin",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "place_at_origin"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "start_frame",
+     "name": "start_frame",
+     "type": "INT",
+     "widget": {
+      "name": "start_frame"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "folder",
+     "name": "folder",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "localized_name": "houdini_python",
+     "name": "houdini_python",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RGBMocapHoudiniExport"
+   },
+   "widgets_values": [
+    "rgbmocap/houdini/DancerInRed",
+    true,
+    true,
+    true,
+    false,
+    true,
+    1
+   ]
+  },
+  {
+   "id": 9,
+   "type": "RGBMocapRetargetCharacter",
+   "pos": [
+    900,
+    950
+   ],
+   "size": [
+    392.36875,
+    106
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "motion",
+     "name": "motion",
+     "type": "RGBMOCAP_MOTION",
+     "link": 7
+    },
+    {
+     "localized_name": "character_path",
+     "name": "character_path",
+     "type": "STRING",
+     "widget": {
+      "name": "character_path"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "include_mesh",
+     "name": "include_mesh",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "include_mesh"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "fbx_path",
+     "name": "fbx_path",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RGBMocapRetargetCharacter"
+   },
+   "widgets_values": [
+    "",
+    "rgbmocap/DancerInRed_character",
+    true
+   ]
+  },
+  {
+   "id": 10,
+   "type": "RGBMocapPreview",
+   "pos": [
+    1330,
+    20
+   ],
+   "size": [
+    297.6978515625,
+    150
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "motion",
+     "name": "motion",
+     "type": "RGBMOCAP_MOTION",
+     "link": 8
+    },
+    {
+     "localized_name": "size",
+     "name": "size",
+     "type": "INT",
+     "widget": {
+      "name": "size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "frame_step",
+     "name": "frame_step",
+     "type": "INT",
+     "widget": {
+      "name": "frame_step"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "max_frames",
+     "name": "max_frames",
+     "type": "INT",
+     "widget": {
+      "name": "max_frames"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "follow_root",
+     "name": "follow_root",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "follow_root"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      9
+     ]
+    },
+    {
+     "localized_name": "fps",
+     "name": "fps",
+     "type": "FLOAT",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RGBMocapPreview"
+   },
+   "widgets_values": [
+    512,
+    1,
+    0,
+    false
+   ]
+  },
+  {
+   "id": 11,
+   "type": "CreateVideo",
+   "pos": [
+    1330,
+    260
+   ],
+   "size": [
+    284.158203125,
+    174
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 9
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "localized_name": "fps",
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": 10
+    },
+    {
+     "localized_name": "bit_depth",
+     "name": "bit_depth",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "bit_depth"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "color_space",
+     "name": "color_space",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "color_space"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "chroma_subsampling",
+     "name": "chroma_subsampling",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "chroma_subsampling"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "codec",
+     "name": "codec",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "codec"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VIDEO",
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    30,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "SaveVideo",
+   "pos": [
+    1330,
+    420
+   ],
+   "size": [
+    270,
+    106
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "VIDEO",
+     "link": 11
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "format",
+     "name": "format",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "format"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "codec",
+     "name": "format.codec",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "format.codec"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "codec",
+     "name": "codec",
+     "shape": 7,
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "codec"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "rgbmocap/DancerInRed_preview",
+    "auto",
+    "auto",
+    "auto"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   3,
+   0,
+   "RGBMOCAP_BACKEND"
+  ],
+  [
+   2,
+   2,
+   0,
+   5,
+   0,
+   "RGBMOCAP_BACKEND"
+  ],
+  [
+   3,
+   4,
+   0,
+   5,
+   15,
+   "STRING"
+  ],
+  [
+   4,
+   5,
+   0,
+   6,
+   0,
+   "RGBMOCAP_MOTION"
+  ],
+  [
+   5,
+   5,
+   0,
+   7,
+   0,
+   "RGBMOCAP_MOTION"
+  ],
+  [
+   6,
+   5,
+   0,
+   8,
+   0,
+   "RGBMOCAP_MOTION"
+  ],
+  [
+   7,
+   5,
+   0,
+   9,
+   0,
+   "RGBMOCAP_MOTION"
+  ],
+  [
+   8,
+   5,
+   0,
+   10,
+   0,
+   "RGBMOCAP_MOTION"
+  ],
+  [
+   9,
+   10,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ],
+  [
+   10,
+   10,
+   1,
+   11,
+   2,
+   "FLOAT"
+  ],
+  [
+   11,
+   11,
+   0,
+   12,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "links_added_by_ue": [],
+  "ds": {
+   "scale": 0.9,
+   "offset": [
+    416,
+    110
+   ]
+  }
+ },
+ "version": 0.4
+}

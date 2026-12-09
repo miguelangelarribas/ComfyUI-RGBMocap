@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+rgbmocap_config.json
+# Never commit model files, body models, RGB MoCap installs or generated motion
+*.npz
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+toyxyz_RGBMocap/
+# Generated motion / previews
+*.fbx
+*.bvh
+*.geo
+*.mp4
+.DS_Store

@@ -1,0 +1,2 @@
+numpy
+# opencv-python is optional (anti-aliased skeleton preview); ComfyUI installs usually have it.
